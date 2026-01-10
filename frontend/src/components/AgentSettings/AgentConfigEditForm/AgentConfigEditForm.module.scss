@@ -1,4 +1,5 @@
 @use '../../../styles/variables' as *;
+@use 'sass:color';
 
 .form {
   background-color: $background-secondary;
@@ -115,12 +116,12 @@
     color: white;
 
     &:hover:not(:disabled) {
-      background-color: darken($primary-color, 10%);
+      background-color: color.adjust($primary-color, $lightness: -10%);
       box-shadow: $shadow-md;
     }
 
     &:active:not(:disabled) {
-      background-color: darken($primary-color, 15%);
+      background-color: color.adjust($primary-color, $lightness: -15%);
     }
   }
 

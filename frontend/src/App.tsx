@@ -1,5 +1,7 @@
+import { Routes, Route } from 'react-router-dom';
 import styles from './App.module.scss';
 import { AgentDetail } from './components/AgentDetail';
+import { Profile } from './components/Profile';
 import { Sidebar } from './components/Sidebar';
 
 function App() {
@@ -10,7 +12,10 @@ function App() {
           <Sidebar />
         </aside>
         <main className={styles.content}>
-          <AgentDetail />
+          <Routes>
+            <Route path="/" element={<AgentDetail />} />
+            <Route path="/profile" element={<Profile />} />
+          </Routes>
         </main>
       </div>
     </div>

@@ -1,8 +1,15 @@
+import { useNavigate } from 'react-router-dom';
 import { useAgentsListLogic } from '../../hooks/AgentsList';
 import styles from './AgentsList.module.scss';
 
 const AgentsList = () => {
   const { agents, isLoading, error, selectedAgentId, handleSelectAgent } = useAgentsListLogic();
+  const navigate = useNavigate();
+
+  const handleAgentClick = (id: string) => {
+    handleSelectAgent(id);
+    navigate('/');
+  };
 
   if (isLoading) return <div role="status" aria-live="polite" className={styles.loading}>Loading…</div>;
   if (error) return <div role="alert" className={styles.error}>Something went wrong.</div>;
@@ -14,7 +21,7 @@ const AgentsList = () => {
           <li key={agent.id}>
             <button
               type="button"
-              onClick={() => handleSelectAgent(agent.id)}
+              onClick={() => handleAgentClick(agent.id)}
               aria-pressed={selectedAgentId === agent.id}
             >
               {agent.name}

@@ -3,7 +3,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: $spacing-sm;
+  gap: $spacing-xs;
 
   ul {
     list-style: none;
@@ -23,21 +23,30 @@
     text-align: left;
     cursor: pointer;
     border-radius: $border-radius;
-    transition: all 0.2s ease;
+    transition: all $transition-fast;
+    color: $text-secondary;
+    font-size: $font-size-sm;
 
     &:hover {
-      background-color: rgba($primary-color, 0.05);
+      background-color: $slate-100;
+      color: $text-primary;
     }
 
     &:focus-visible {
-      outline: 2px solid $primary-color;
-      outline-offset: -2px;
+      outline: none;
+      box-shadow: 0 0 0 2px $primary-100;
+      z-index: 10;
+      position: relative;
     }
 
     &[aria-pressed='true'] {
-      background-color: rgba($primary-color, 0.1);
-      border-color: $primary-color;
+      background-color: $primary-50;
+      color: $primary-700;
       font-weight: $font-weight-medium;
+
+      &:hover {
+        background-color: $primary-100;
+      }
     }
   }
 }
@@ -45,9 +54,13 @@
 .loading,
 .error {
   padding: $spacing-md;
-  color: $text-secondary;
+  color: $text-tertiary;
+  font-size: $font-size-sm;
+  text-align: center;
 }
 
 .error {
   color: $error-color;
+  background-color: #fef2f2;
+  border-radius: $border-radius;
 }

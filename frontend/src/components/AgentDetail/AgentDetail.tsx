@@ -59,14 +59,26 @@ const AgentDetail = (props: AgentDetailProps) => {
               <span className={styles.badgeSecondary}>{config.integrations_enabled?.join(', ') || 'No integrations'}</span>
             </div>
           </div>
-          <button
-            onClick={() => (props.onEdit ? props.onEdit(agent) : openEdit())}
-            className={styles.settingsBtn}
-            aria-label="Налаштування агента"
-            title="Налаштування"
-          >
-            ⚙️
-          </button>
+          <div className={styles.headerActions}>
+            {props.onDelete && (
+              <button 
+                onClick={() => props.onDelete?.(agent.id)} 
+                className={styles.headerBtnDanger}
+                aria-label="Видалити агента"
+                title="Видалити"
+              >
+                🗑️
+              </button>
+            )}
+            <button
+              onClick={() => (props.onEdit ? props.onEdit(agent) : openEdit())}
+              className={styles.settingsBtn}
+              aria-label="Налаштування агента"
+              title="Налаштування"
+            >
+              ⚙️
+            </button>
+          </div>
         </div>
 
         <div className={styles.chatWrapper}>
@@ -79,12 +91,6 @@ const AgentDetail = (props: AgentDetailProps) => {
           />
           <ChatInput onSend={sendMessage} disabled={isTyping} agentId={agent?.id} />
         </div>
-
-        {props.onDelete && (
-          <button onClick={() => props.onDelete?.(agent.id)} className={styles.buttonDanger}>
-            Видалити агента
-          </button>
-        )}
       </section>
 
       <SidePanel isOpen={isEditOpen} onClose={closeEdit} title="Редагувати налаштування">
