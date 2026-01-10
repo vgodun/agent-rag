@@ -1,0 +1,270 @@
+@use '../../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $background-secondary;
+  padding: $spacing-md;
+  min-height: 0;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: 4px;
+
+    &:hover {
+      background: $text-secondary;
+    }
+  }
+}
+
+.empty {
+  text-align: center;
+  color: $text-secondary;
+  padding: $spacing-lg;
+  font-size: $font-size-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $background-secondary;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius;
+  animation: slideIn $transition-fast ease-out;
+
+  &.user {
+    background-color: rgba($primary-color, 0.1);
+    margin-left: $spacing-lg;
+    border-left: 3px solid $primary-color;
+  }
+
+  &.assistant {
+    background-color: rgba($secondary-color, 0.05);
+    margin-right: $spacing-lg;
+    border-left: 3px solid $secondary-color;
+  }
+}
+
+.author {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+}
+
+.text {
+  font-size: $font-size-sm;
+  color: $text-primary;
+  line-height: 1.4;
+
+  // Markdown styling
+  :global {
+    p {
+      margin: 0 0 0.5rem 0;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    code {
+      background-color: rgba(37, 99, 235, 0.1);
+      color: $primary-color;
+      padding: 0.2em 0.4em;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background-color: #f6f8fa;
+      border: 1px solid $border-color;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 0;
+
+      code {
+        background-color: transparent;
+        padding: 0;
+        color: #24292e;
+      }
+    }
+
+    ul, ol {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin: 0.25rem 0;
+    }
+
+    blockquote {
+      border-left: 3px solid $primary-color;
+      margin: 0.5rem 0;
+      padding-left: 1rem;
+      color: $text-secondary;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.5rem 0;
+
+      th, td {
+        border: 1px solid $border-color;
+        padding: 0.5rem;
+        text-align: left;
+      }
+
+      th {
+        background-color: rgba($primary-color, 0.1);
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    // Math formulas
+    .katex {
+      font-size: 1.1em;
+    }
+
+    .katex-display {
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin: 1rem 0 0.5rem 0;
+      font-weight: $font-weight-semibold;
+    }
+
+    h1 { font-size: 1.5em; }
+    h2 { font-size: 1.3em; }
+    h3 { font-size: 1.1em; }
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid $border-color;
+      margin: 1rem 0;
+    }
+  }
+}
+
+.timestamp {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  margin-top: $spacing-xs;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.codeBlock {
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid $border-color;
+}
+
+.codeHeader {
+  background-color: #e8eaed;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.codeLang {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.copyButton {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  background-color: transparent;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+    color: $primary-color;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  span {
+    font-weight: $font-weight-medium;
+  }
+}
+
+.loadingMore {
+  text-align: center;
+  color: $text-secondary;
+  padding: $spacing-sm;
+  font-size: $font-size-xs;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

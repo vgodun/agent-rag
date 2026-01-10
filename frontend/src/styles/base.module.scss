@@ -1,0 +1,169 @@
+@use 'variables' as *;
+@import 'mixins';
+
+// Reset and Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
+  color: $text-primary;
+  background-color: $background-color;
+  margin: 0;
+  padding: 0;
+}
+
+// Typography
+h1 {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-md;
+}
+
+h2 {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-md;
+}
+
+h3 {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+p {
+  margin-bottom: $spacing-md;
+  color: $text-secondary;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-base;
+
+  &:hover {
+    color: darken($primary-color, 10%);
+    text-decoration: underline;
+  }
+
+  @include focus-ring;
+}
+
+// Buttons
+button {
+  @include button-base;
+
+  &.btn-primary {
+    @include button-primary;
+  }
+}
+
+// Forms
+input,
+textarea,
+select {
+  @include input-base;
+}
+
+label {
+  display: block;
+  margin-bottom: $spacing-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+// Lists
+ul,
+ol {
+  margin-left: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+li {
+  margin-bottom: $spacing-sm;
+}
+
+// Tables
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: $spacing-lg;
+
+  th {
+    text-align: left;
+    padding: $spacing-md;
+    border-bottom: 2px solid $border-color;
+    font-weight: $font-weight-semibold;
+    background-color: $background-color;
+  }
+
+  td {
+    padding: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+
+  tr:hover {
+    background-color: lighten($background-color, 5%);
+  }
+}
+
+// Code
+code {
+  background-color: $background-color;
+  padding: 2px 6px;
+  border-radius: $border-radius-sm;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: $font-size-sm;
+}
+
+pre {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: $spacing-md;
+  border-radius: $border-radius-lg;
+  overflow-x: auto;
+  margin-bottom: $spacing-lg;
+
+  code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+  }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Print Styles
+@media print {
+  body {
+    background-color: white;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  button,
+  input {
+    display: none;
+  }
+}

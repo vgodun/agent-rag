@@ -1,0 +1,56 @@
+@use '../../../styles/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+
+  &.required::after {
+    content: ' *';
+    color: $error-color;
+  }
+}
+
+.textarea {
+  padding: $spacing-sm;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  color: $text-primary;
+  background-color: white;
+  transition: border-color 0.2s ease;
+  resize: vertical;
+  min-height: 100px;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+
+  &:disabled {
+    background-color: rgba($border-color, 0.1);
+    cursor: not-allowed;
+  }
+
+  &.hasError {
+    border-color: $error-color;
+  }
+}
+
+.error {
+  font-size: $font-size-sm;
+  color: $error-color;
+}
+
+.helperText {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}

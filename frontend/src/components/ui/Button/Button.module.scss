@@ -1,0 +1,119 @@
+@use '../../../styles/variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: $border-radius;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+// Sizes
+.small {
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-sm;
+}
+
+.medium {
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+}
+
+.large {
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-lg;
+}
+
+// Variants
+.primary {
+  background-color: $primary-color;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: darken($primary-color, 10%);
+  }
+
+  &:active:not(:disabled) {
+    background-color: darken($primary-color, 15%);
+  }
+}
+
+.secondary {
+  background-color: transparent;
+  color: $primary-color;
+  border: 1px solid $border-color;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($primary-color, 0.05);
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($primary-color, 0.1);
+  }
+}
+
+.danger {
+  background-color: $error-color;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: darken($error-color, 10%);
+  }
+
+  &:active:not(:disabled) {
+    background-color: darken($error-color, 15%);
+  }
+}
+
+.ghost {
+  background-color: transparent;
+  color: $text-primary;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($text-primary, 0.05);
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($text-primary, 0.1);
+  }
+}
+
+.loading {
+  position: relative;
+  color: transparent;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

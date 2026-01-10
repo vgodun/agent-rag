@@ -1,0 +1,137 @@
+@use '../../styles/variables' as *;
+
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: $background-primary;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-bottom: 1px solid $border-color;
+  background-color: $background-secondary;
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  h3 {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.agentMeta {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.15);
+  color: $primary-color;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  border-radius: $border-radius-sm;
+}
+
+.badgeSecondary {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($secondary-color, 0.1);
+  color: $text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $border-radius-sm;
+}
+
+.settingsBtn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: $background-primary;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-base;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.chatWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+.status {
+  padding: $spacing-md;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.buttonDanger {
+  padding: $spacing-sm $spacing-md;
+  background-color: $error-color;
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-base;
+  align-self: flex-start;
+  margin: 0 $spacing-md $spacing-md 0;
+
+  &:hover {
+    background-color: darken($error-color, 10%);
+    box-shadow: $shadow-md;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $error-color;
+    outline-offset: 2px;
+  }
+}
+
+
+
+

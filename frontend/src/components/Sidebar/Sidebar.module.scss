@@ -1,0 +1,22 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  height: 100%;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin: 0;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $border-color;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+}

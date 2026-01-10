@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  button {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid transparent;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    border-radius: $border-radius;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: -2px;
+    }
+
+    &[aria-pressed='true'] {
+      background-color: rgba($primary-color, 0.1);
+      border-color: $primary-color;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.loading,
+.error {
+  padding: $spacing-md;
+  color: $text-secondary;
+}
+
+.error {
+  color: $error-color;
+}
